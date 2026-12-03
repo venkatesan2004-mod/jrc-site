@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="icon" type="image/png" sizes="32x32" href="./JRC_SITE_IMAGES/JRC Logo.png">
-<link rel="icon" type="image/png" sizes="16x16" href="./JRC_SITE_IMAGES/JRC Logo.png">
-  <title>JRC Workmate | Professional Industrial Trading</title>
+  <!-- Favicon: using a generic placeholder since no logo asset was provided -->
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23004A77'/><text x='50' y='68' font-size='52' font-family='Inter,sans-serif' font-weight='800' fill='white' text-anchor='middle'>M</text></svg>">
+  <title>Max-R Enterprises | Professional Industrial Trading</title>
   <!-- Google Fonts + Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -87,6 +87,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      background: var(--primary-blue);
     }
     .logo-img img {
       width: 100%;
@@ -646,10 +647,14 @@
   <div class="nav-container">
     <div class="logo-area">
       <div class="logo-img">
-        <img src="./JRC_SITE_IMAGES/JRC Logo.png" alt="JRC Logo" id="siteLogo" onerror="this.src='https://placehold.co/200x200/004A77/white?text=JRC'">
+        <!-- Placeholder inline SVG logo for Max-R Enterprises -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48">
+          <rect width="100" height="100" rx="20" fill="#004A77"/>
+          <text x="50" y="68" font-size="52" font-family="Inter, sans-serif" font-weight="800" fill="white" text-anchor="middle">M</text>
+        </svg>
       </div>
       <div class="logo-text">
-        <h2 style="color: #f30b0b;">JRC <span style="color: #003353;">WORKMATE</span></h2>
+        <h2 style="color: #004A77;">MAX-R <span style="color: #003353;">ENTERPRISES</span></h2>
       </div>
     </div>
     <ul class="nav-links">
@@ -685,8 +690,8 @@
     <div class="container">
       <div class="hero-section">
         <span style="background: var(--accent-red-light); color: var(--accent-red); padding: 0.25rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; display: inline-block;">Since 2020</span>
-        <h1>WE ONLY SUPPLY<br><span style="color: var(--primary-blue);">THE BEST.</span> EVERY TIME.</h1>
-        <p>Trusted partner for industrial tools, hydraulics, engineering solutions & global supply chain.</p>
+        <h1>WE SUPPLY.<br><span style="color: var(--primary-blue);">YOU SUCCEED.</span></h1>
+        <p>Trusted partner for industrial tools, hydraulics, engineering solutions &amp; global supply chain.</p>
         <button class="btn-primary" id="shopNowBtn"><i class="fas fa-arrow-right"></i> Shop Products</button>
       </div>
 
@@ -694,12 +699,12 @@
         <div class="feature-card">
           <i class="fas fa-trophy" style="color: var(--primary-blue);"></i>
           <h3>Quality Assured</h3>
-          <p>ISO & CE certified products</p>
+          <p>ISO &amp; CE certified products</p>
         </div>
         <div class="feature-card">
           <i class="fas fa-truck-fast" style="color: var(--accent-red);"></i>
           <h3>Pan India Delivery</h3>
-          <p>Fast & secure shipping</p>
+          <p>Fast &amp; secure shipping</p>
         </div>
         <div class="feature-card">
           <i class="fas fa-headset" style="color: var(--primary-blue);"></i>
@@ -735,11 +740,11 @@
   <!-- ENGINEERING PAGE -->
   <div id="engineering-page" class="page">
     <div class="container">
-      <h2 style="font-size: clamp(1.2rem, 5vw, 1.5rem); font-weight: 600; color: var(--gray-900);">Engineering & Fabrication</h2>
+      <h2 style="font-size: clamp(1.2rem, 5vw, 1.5rem); font-weight: 600; color: var(--gray-900);">Engineering &amp; Fabrication</h2>
       <p style="color: var(--gray-600); margin-bottom: 1.5rem; font-size: clamp(0.85rem, 3vw, 1rem);">Precision manufacturing, CNC, welding, reverse engineering</p>
       <div class="engineering-grid">
         <div class="product-card"><i class="fas fa-fire" style="font-size: 1.8rem; color: var(--primary-blue);"></i><h3 style="margin: 0.5rem 0;">CNC Plasma Cutting</h3><p style="color: var(--gray-600);">High precision flame cutting</p></div>
-        <div class="product-card"><i class="fas fa-welding-machine" style="font-size: 1.8rem; color: var(--primary-blue);"></i><h3 style="margin: 0.5rem 0;">Welding & Fabrication</h3><p style="color: var(--gray-600);">All types of metal works</p></div>
+        <div class="product-card"><i class="fas fa-welding-machine" style="font-size: 1.8rem; color: var(--primary-blue);"></i><h3 style="margin: 0.5rem 0;">Welding &amp; Fabrication</h3><p style="color: var(--gray-600);">All types of metal works</p></div>
         <div class="product-card"><i class="fas fa-cogs" style="font-size: 1.8rem; color: var(--primary-blue);"></i><h3 style="margin: 0.5rem 0;">Reverse Engineering</h3><p style="color: var(--gray-600);">Legacy parts recreation</p></div>
         <div class="product-card"><i class="fas fa-pallet" style="font-size: 1.8rem; color: var(--primary-blue);"></i><h3 style="margin: 0.5rem 0;">Material Handling</h3><p style="color: var(--gray-600);">Trolleys, racks, pallets</p></div>
       </div>
@@ -756,11 +761,12 @@
         <div class="contact-card">
           <i class="fas fa-map-marker-alt" style="font-size: 1.8rem; color: var(--primary-blue);"></i>
           <h3 style="margin: 0.5rem 0;">Office Address</h3>
-          <p style="color: var(--gray-600); line-height: 1.5;">49, Madha kovil street, Oragadam village & post, Thirukazhukundram via, Thiruporur Taluk, Chengalpattu District - 603109</p>
+          <p style="color: var(--gray-600); line-height: 1.5;">No. 11, Yesu Adiyan Street, Pallikaranai, Chennai - 600100</p>
           <hr style="margin: 1rem 0; border-color: var(--gray-200);">
-          <p><i class="fas fa-phone"></i> <a href="tel:+916379537625" style="color: var(--primary-blue); text-decoration: none;">+91 63795 37625</a></p>
-          <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/916379537625" style="color: #25D366; text-decoration: none;">WhatsApp</a> | <a href="https://wa.me/917708717490" style="color: var(--primary-blue); text-decoration: none;">+91 77087 17490</a></p>
-          <p><i class="fas fa-envelope"></i> <a href="mailto:jrctradingworkmate@gmail.com" style="color: var(--primary-blue); text-decoration: none;">jrctradingworkmate@gmail.com</a></p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+919445331094" style="color: var(--primary-blue); text-decoration: none;">+91 94453 31094</a></p>
+          <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/919445331094" style="color: #25D366; text-decoration: none;">WhatsApp</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:contacts@max-r.in" style="color: var(--primary-blue); text-decoration: none;">contacts@max-r.in</a></p>
+          <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--gray-500);"><strong>GSTIN:</strong> 33EFAPS0605J1ZO</p>
         </div>
         <div class="contact-card">
           <h3>Send Enquiry</h3>
@@ -779,13 +785,13 @@
   <div class="footer-container">
     <div class="footer-grid">
       <div class="footer-col">
-        <h4>JRC WORKMATE</h4>
-        <p>Your trusted partner for industrial tools, hydraulics, engineering solutions & global supply chain since 2020.</p>
+        <h4>MAX-R ENTERPRISES</h4>
+        <p>Your trusted partner for industrial tools, hydraulics, engineering solutions &amp; global supply chain since 2020.</p>
         <div class="footer-social">
-          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://wa.me/919445331094" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
           <a href="#"><i class="fab fa-linkedin-in"></i></a>
           <a href="#"><i class="fab fa-instagram"></i></a>
-          <a href="#"><i class="fas fa-envelope"></i></a>
+          <a href="mailto:contacts@max-r.in"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
       <div class="footer-col">
@@ -799,19 +805,19 @@
         <h4>Contact Info</h4>
         <div class="contact-detail">
           <i class="fas fa-map-marker-alt"></i>
-          <span>49, Madha kovil street, Oragadam, Chengalpattu - 603109</span>
+          <span>No. 11, Yesu Adiyan Street, Pallikaranai, Chennai - 600100</span>
         </div>
         <div class="contact-detail">
           <i class="fas fa-phone"></i>
-          <span>+91 63795 37625</span>
+          <span>+91 94453 31094</span>
         </div>
         <div class="contact-detail">
           <i class="fab fa-whatsapp"></i>
-          <span>+91 77087 17490</span>
+          <span>+91 94453 31094</span>
         </div>
         <div class="contact-detail">
           <i class="fas fa-envelope"></i>
-          <span>jrctradingworkmate@gmail.com</span>
+          <span>contacts@max-r.in</span>
         </div>
       </div>
       <div class="footer-col">
@@ -819,16 +825,17 @@
         <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
         <p>Sunday: Closed</p>
         <p style="margin-top: 0.5rem;"><i class="fas fa-shield-alt"></i> Quality Assured Products</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">GSTIN: 33EFAPS0605J1ZO</p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2025 JRC WORKMATE TRADING. All rights reserved. | <span>WE ONLY SUPPLY THE BEST. EVERY TIME.</span></p>
+      <p>© 2025 MAX-R ENTERPRISES. All rights reserved. | <span>WE SUPPLY. YOU SUCCEED.</span></p>
     </div>
   </div>
 </footer>
 
 <script>
-  // Product Database with all 88 products
+  // Product Database with all 88 products (names and images unchanged, as per original)
   const products = [
     { id: 1, name: "Product 35", price: 0, imgSrc: "./JRC_SITE_IMAGES/LED_WORK_LIGHT.jpg" },
     { id: 2, name: "Product 37", price: 0, imgSrc: "./JRC_SITE_IMAGES/img37.jpg" },
@@ -918,7 +925,7 @@
     { id: 86, name: "Product 202", price: 0, imgSrc: "./JRC_SITE_IMAGES/img202.jpg" },
     { id: 87, name: "Product 203", price: 0, imgSrc: "./JRC_SITE_IMAGES/img203.jpg" },
     { id: 88, name: "Product 204", price: 0, imgSrc: "./JRC_SITE_IMAGES/img204.jpg" }
-];
+  ];
  
   let cart = [];
 
@@ -970,11 +977,11 @@
   }
 
   function saveCart() {
-    localStorage.setItem('jrcCart', JSON.stringify(cart));
+    localStorage.setItem('maxRCart', JSON.stringify(cart));
   }
 
   function loadCart() {
-    const saved = localStorage.getItem('jrcCart');
+    const saved = localStorage.getItem('maxRCart');
     if (saved) cart = JSON.parse(saved);
     updateCartUI();
   }
@@ -989,7 +996,7 @@
       container.innerHTML += `
         <div class="product-card">
           <div class="product-img">
-            <img src="${prod.imgSrc}" alt="${prod.name}" onerror="this.src='https://placehold.co/400x300/004A77/white?text=JRC'">
+            <img src="${prod.imgSrc}" alt="${prod.name}" onerror="this.src='https://placehold.co/400x300/004A77/white?text=Max-R'">
           </div>
           <h3>${prod.name}</h3>
           <div class="product-price">₹${prod.price.toLocaleString()}</div>
@@ -1059,24 +1066,24 @@
 
   // Enquiry Functions
   function getCartMessage() {
-    if (cart.length === 0) return "Hello JRC Workmate, I'm interested in your industrial products. Please share your catalog.";
-    let msg = "Hello JRC Workmate, I want to enquire about:%0A";
+    if (cart.length === 0) return "Hello Max-R Enterprises, I'm interested in your industrial products. Please share your catalog.";
+    let msg = "Hello Max-R Enterprises, I want to enquire about:%0A";
     cart.forEach(item => msg += `- ${item.name} x ${item.quantity} = ₹${item.price * item.quantity}%0A`);
     msg += `%0ATotal: ₹${document.getElementById('cartTotal').innerText}%0APlease share quote and availability.`;
     return msg;
   }
 
   document.getElementById('enquiryNowBtn').onclick = () => {
-    window.open(`https://wa.me/916379537625?text=${getCartMessage()}`, '_blank');
+    window.open(`https://wa.me/919445331094?text=${getCartMessage()}`, '_blank');
   };
   document.getElementById('emailEnquiryBtn').onclick = () => {
-    window.location.href = `mailto:jrctradingworkmate@gmail.com?subject=Industrial%20Product%20Enquiry&body=${encodeURIComponent(getCartMessage().replace(/%0A/g, "\n"))}`;
+    window.location.href = `mailto:contacts@max-r.in?subject=Industrial%20Product%20Enquiry&body=${encodeURIComponent(getCartMessage().replace(/%0A/g, "\n"))}`;
   };
   document.getElementById('whatsappContactBtn')?.addEventListener('click', () => {
-    window.open('https://wa.me/916379537625?text=Hello%20JRC%20Workmate%2C%20I%20need%20assistance%20regarding%20your%20products.', '_blank');
+    window.open('https://wa.me/919445331094?text=Hello%20Max-R%20Enterprises%2C%20I%20need%20assistance%20regarding%20your%20products.', '_blank');
   });
   document.getElementById('mailContactBtn')?.addEventListener('click', () => {
-    window.location.href = 'mailto:jrctradingworkmate@gmail.com?subject=Enquiry%20from%20Website&body=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.';
+    window.location.href = 'mailto:contacts@max-r.in?subject=Enquiry%20from%20Website&body=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.';
   });
 
   // Movable Helper
