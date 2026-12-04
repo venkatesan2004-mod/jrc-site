@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
+/* ============================================================
+   FONT AWESOME COMPATIBILITY SHIM
+   Allows plain "fa" (FA4 syntax) to render alongside "fas" (FA6).
+   Kept minimal — does not affect FA6 native classes.
+   ============================================================ */
+.fa { font-family: "Font Awesome 6 Free"; font-weight: 900; font-style: normal; font-variant: normal; text-rendering: auto; line-height: 1; }
+.fa.fa-brands, .fa-brands.fa { font-weight: 400; font-family: "Font Awesome 6 Brands"; }
+
 /* ============================================================
    TOKENS
    ============================================================ */
@@ -105,6 +111,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
   white-space: nowrap;
 }
+.btn i { font-size: 0.95em; }
 .btn-primary { background: var(--blue); color: #fff; }
 .btn-primary:hover { background: var(--blue-dark); }
 .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
@@ -144,10 +151,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   overflow: hidden;
 }
 .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
-.brand-name {
-  display: flex; flex-direction: column; line-height: 1.1;
-  min-width: 0;
-}
+.brand-name { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
 .brand-name strong {
   font-size: clamp(0.95rem, 2vw, 1.1rem);
   font-weight: 800;
@@ -171,7 +175,12 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   color: var(--body);
   padding: 0.35rem 0;
   transition: color .2s var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
+.nav-link i { font-size: 0.82em; color: var(--muted); transition: color .2s var(--ease); }
+.nav-link:hover i, .nav-link.active i { color: var(--blue); }
 .nav-link::after {
   content: '';
   position: absolute;
@@ -208,7 +217,6 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   border-radius: 10px;
   border: 2px solid var(--surface);
 }
-
 .menu-toggle {
   display: none;
   width: 44px; height: 44px;
@@ -276,11 +284,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   letter-spacing: -0.03em;
   margin-bottom: 1.25rem;
 }
-.hero h1 em {
-  display: block;
-  font-style: normal;
-  color: #8FCBEF;
-}
+.hero h1 em { display: block; font-style: normal; color: #8FCBEF; }
 .hero p {
   font-size: clamp(1rem, 1.5vw, 1.15rem);
   color: rgba(255, 255, 255, 0.82);
@@ -293,10 +297,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
 .hero .btn-outline:hover { background: #fff; color: var(--ink); border-color: #fff; }
 
 /* Trust strip */
-.trust-strip {
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--line);
-}
+.trust-strip { background: var(--surface-alt); border-bottom: 1px solid var(--line); }
 .trust-inner {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -307,23 +308,12 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   background: var(--surface-alt);
   padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1rem, 2.5vw, 1.5rem);
 }
-.trust-item i {
-  font-size: 1.25rem;
-  color: var(--blue);
-  margin-bottom: 0.6rem;
-  display: block;
-}
-.trust-item strong {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 0.15rem;
-}
+.trust-item i { font-size: 1.25rem; color: var(--blue); margin-bottom: 0.6rem; display: block; }
+.trust-item strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 0.15rem; }
 .trust-item span { font-size: 0.8rem; color: var(--muted); }
 
 /* ============================================================
-   INTRO (two column)
+   INTRO
    ============================================================ */
 .section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .section-alt { background: var(--surface-alt); }
@@ -345,28 +335,15 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   content: '';
   position: absolute;
   inset: auto -1px -1px auto;
-  width: 45%;
-  height: 45%;
+  width: 45%; height: 45%;
   border-right: 6px solid var(--red);
   border-bottom: 6px solid var(--red);
   pointer-events: none;
 }
-.intro-copy h2 {
-  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-  margin-bottom: 1.25rem;
-}
+.intro-copy h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin-bottom: 1.25rem; }
 .intro-copy p { margin-bottom: 1rem; color: var(--body); }
-.intro-list {
-  margin: 1.5rem 0;
-  display: grid;
-  gap: 0.7rem;
-}
-.intro-list li {
-  display: flex;
-  gap: 0.75rem;
-  font-size: 0.92rem;
-  color: var(--body);
-}
+.intro-list { margin: 1.5rem 0; display: grid; gap: 0.7rem; }
+.intro-list li { display: flex; gap: 0.75rem; font-size: 0.92rem; color: var(--body); }
 .intro-list i { color: var(--red); margin-top: 0.3rem; font-size: 0.8rem; }
 
 /* ============================================================
@@ -381,12 +358,16 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   margin-bottom: 2rem;
 }
 .products-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
+.products-count i { color: var(--blue); font-size: 0.9em; }
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -420,25 +401,28 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   gap: 0.35rem;
 }
 .product-sku {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.product-name {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.3;
-}
+.product-sku i { font-size: 0.85em; color: var(--blue); }
+.product-name { font-size: 0.95rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
 .product-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   font-size: 1rem;
   font-weight: 700;
   color: var(--blue);
   margin-top: auto;
   padding-top: 0.4rem;
 }
+.product-price i { font-size: 0.9em; }
 .add-btn {
   margin-top: 0.75rem;
   display: inline-flex;
@@ -475,22 +459,17 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
 }
 .eng-card:hover { border-top-color: var(--red); }
 .eng-card .num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--muted);
   margin-bottom: 1.25rem;
 }
-.eng-card i {
-  font-size: 1.6rem;
-  color: var(--blue);
-  margin-bottom: 1rem;
-}
-.eng-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
+.eng-card i { font-size: 1.6rem; color: var(--blue); margin-bottom: 1rem; }
+.eng-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
 .eng-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
 .custom-note {
@@ -530,6 +509,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
 }
 .brand-cell:last-child { border-right: none; }
 .brand-cell:hover { color: var(--blue); background: var(--surface-alt); }
+.brand-cell i { color: var(--blue); margin-right: 0.5rem; }
 
 /* ============================================================
    CONTACT
@@ -546,12 +526,16 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   padding: clamp(1.5rem, 3.5vw, 2.25rem);
 }
 .contact-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
 }
+.contact-panel h3 i { color: var(--blue); font-size: 0.95em; }
 .info-row {
   display: flex;
   gap: 1rem;
@@ -560,12 +544,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   font-size: 0.92rem;
 }
 .info-row:last-of-type { border-bottom: none; }
-.info-row i {
-  width: 20px;
-  color: var(--blue);
-  margin-top: 0.25rem;
-  flex-shrink: 0;
-}
+.info-row i { width: 20px; color: var(--blue); margin-top: 0.25rem; flex-shrink: 0; }
 .info-row strong {
   display: block;
   font-size: 0.72rem;
@@ -586,18 +565,19 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   font-size: 0.82rem;
   color: var(--muted);
 }
-.contact-meta span { display: block; margin-bottom: 0.35rem; }
+.contact-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.contact-meta i { color: var(--blue); width: 14px; }
 .contact-meta strong { color: var(--ink); }
 
 /* ============================================================
    FOOTER
    ============================================================ */
-.site-footer {
-  margin-top: auto;
-  background: var(--surface-dark);
-  color: #94A3B8;
-  padding-top: clamp(3rem, 6vw, 4.5rem);
-}
+.site-footer { margin-top: auto; background: var(--surface-dark); color: #94A3B8; padding-top: clamp(3rem, 6vw, 4.5rem); }
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
@@ -607,18 +587,8 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
 .footer-brand .brand-logo { width: 48px; height: 48px; }
 .footer-brand .brand-name strong { color: #fff; font-size: 1.05rem; }
 .footer-brand .brand-name span { color: #64748B; }
-.footer-brand p {
-  margin-top: 1.1rem;
-  font-size: 0.88rem;
-  line-height: 1.7;
-  color: #94A3B8;
-  max-width: 320px;
-}
-.footer-social {
-  display: flex;
-  gap: 0.6rem;
-  margin-top: 1.4rem;
-}
+.footer-brand p { margin-top: 1.1rem; font-size: 0.88rem; line-height: 1.7; color: #94A3B8; max-width: 320px; }
+.footer-social { display: flex; gap: 0.6rem; margin-top: 1.4rem; }
 .footer-social a {
   width: 38px; height: 38px;
   display: grid; place-items: center;
@@ -628,12 +598,11 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   font-size: 0.9rem;
   transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
 }
-.footer-social a:hover {
-  background: var(--blue);
-  color: #fff;
-  border-color: var(--blue);
-}
+.footer-social a:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
 .footer-col h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
@@ -641,14 +610,18 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   text-transform: uppercase;
   margin-bottom: 1.25rem;
 }
+.footer-col h4 i { color: var(--red); font-size: 0.85em; }
 .footer-col a, .footer-col p {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
   font-size: 0.88rem;
   color: #94A3B8;
   margin-bottom: 0.7rem;
   line-height: 1.6;
 }
 .footer-col a:hover { color: #fff; }
+.footer-col a i, .footer-col p i { color: var(--blue); width: 14px; margin-top: 0.3rem; flex-shrink: 0; }
 .footer-col p strong { color: #E2E8F0; font-weight: 600; }
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -700,12 +673,13 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   flex-shrink: 0;
 }
 .cart-head h3 {
-  font-size: 1rem;
-  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
 }
+.cart-head h3 i { color: var(--blue); }
 .cart-close {
   width: 36px; height: 36px;
   display: grid; place-items: center;
@@ -717,11 +691,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
 }
 .cart-close:hover { color: var(--red); border-color: var(--red); }
 
-.cart-items {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0 1.5rem;
-}
+.cart-items { flex: 1; overflow-y: auto; padding: 0 1.5rem; }
 .cart-empty {
   padding: 3rem 0;
   text-align: center;
@@ -745,18 +715,17 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
 }
 .cart-line-media img { width: 100%; height: 100%; object-fit: cover; }
 .cart-line-body { flex: 1; min-width: 0; }
-.cart-line-name {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 0.25rem;
-}
+.cart-line-name { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; }
 .cart-line-price {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
   font-size: 0.82rem;
   color: var(--blue);
   font-weight: 600;
   margin-bottom: 0.6rem;
 }
+.cart-line-price i { font-size: 0.9em; }
 .cart-qty {
   display: inline-flex;
   align-items: center;
@@ -770,13 +739,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   transition: background .15s var(--ease);
 }
 .cart-qty button:hover { background: var(--surface-alt); color: var(--blue); }
-.cart-qty span {
-  min-width: 32px;
-  text-align: center;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink);
-}
+.cart-qty span { min-width: 32px; text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
 .cart-line-remove {
   align-self: flex-start;
   color: var(--muted);
@@ -798,7 +761,17 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
   align-items: baseline;
   margin-bottom: 1.1rem;
 }
-.cart-total span { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.cart-total span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cart-total span i { color: var(--blue); font-size: 0.9em; }
 .cart-total strong { font-size: 1.35rem; font-weight: 800; color: var(--ink); }
 .cart-foot .btn { width: 100%; }
 .cart-foot .btn + .btn { margin-top: 0.6rem; }
@@ -830,11 +803,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
     overflow-y: auto;
   }
   .nav-primary.open { transform: translateY(0); opacity: 1; visibility: visible; }
-  .nav-link {
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.95rem;
-  }
+  .nav-link { padding: 0.9rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
   .nav-link:last-child { border-bottom: none; }
   .nav-link::after { display: none; }
   .menu-toggle { display: grid; }
@@ -886,10 +855,10 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
     </a>
 
     <nav class="nav-primary" id="navPrimary" aria-label="Primary">
-      <a href="#" class="nav-link active" data-page="home">Home</a>
-      <a href="#" class="nav-link" data-page="products">Products</a>
-      <a href="#" class="nav-link" data-page="engineering">Engineering</a>
-      <a href="#" class="nav-link" data-page="contact">Contact</a>
+      <a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a>
+      <a href="#" class="nav-link" data-page="products"><i class="fas fa-box-open"></i> Products</a>
+      <a href="#" class="nav-link" data-page="engineering"><i class="fas fa-industry"></i> Engineering</a>
+      <a href="#" class="nav-link" data-page="contact"><i class="fas fa-envelope"></i> Contact</a>
     </nav>
 
     <div class="header-actions">
@@ -910,13 +879,13 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
 <div class="cart-overlay" id="cartOverlay"></div>
 <aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping cart" aria-hidden="true">
   <div class="cart-head">
-    <h3><i class="fas fa-shopping-bag" style="color:var(--blue)"></i> Your Cart</h3>
+    <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
     <button class="cart-close" id="cartCloseBtn" aria-label="Close cart"><i class="fas fa-times"></i></button>
   </div>
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-foot">
     <div class="cart-total">
-      <span>Total</span>
+      <span><i class="fas fa-receipt"></i> Total</span>
       <strong>₹<span id="cartTotal">0</span></strong>
     </div>
     <button class="btn btn-wa" id="cartWhatsappBtn"><i class="fab fa-whatsapp"></i> Enquiry on WhatsApp</button>
@@ -929,22 +898,19 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
        HOME
        ============================================================ -->
   <section id="page-home" class="page active">
-    <!-- Hero -->
     <div class="hero">
-      <img class="hero-bg" src="./JRC_SITE_IMAGES/LED_WORK_LIGHT.jpg" alt=""
-           onerror="this.style.display='none';">
+      <img class="hero-bg" src="./JRC_SITE_IMAGES/LED_WORK_LIGHT.jpg" alt="" onerror="this.style.display='none';">
       <div class="container hero-inner">
         <span class="hero-tag"><i class="fas fa-bolt"></i> Since 2020</span>
         <h1>WE SUPPLY.<em>YOU SUCCEED.</em></h1>
         <p>Trusted partner for industrial tools, hydraulics, engineering solutions and a reliable global supply chain — serving procurement teams across India and beyond.</p>
         <div class="hero-actions">
           <button class="btn btn-red" data-page="products"><i class="fas fa-arrow-right"></i> Shop Products</button>
-          <button class="btn btn-outline" data-page="contact">Talk to Us</button>
+          <button class="btn btn-outline" data-page="contact"><i class="fas fa-comments"></i> Talk to Us</button>
         </div>
       </div>
     </div>
 
-    <!-- Trust strip -->
     <div class="trust-strip">
       <div class="container trust-inner">
         <div class="trust-item">
@@ -970,7 +936,6 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
       </div>
     </div>
 
-    <!-- Intro -->
     <section class="section">
       <div class="container intro-grid">
         <div class="intro-media">
@@ -987,12 +952,11 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
             <li><i class="fas fa-check"></i> Direct partnerships with leading global manufacturers.</li>
             <li><i class="fas fa-check"></i> Reliable, on-time delivery backed by technical guidance.</li>
           </ul>
-          <button class="btn btn-primary" data-page="products">Explore Catalogue <i class="fas fa-arrow-right"></i></button>
+          <button class="btn btn-primary" data-page="products"><i class="fas fa-boxes-stacked"></i> Explore Catalogue <i class="fas fa-arrow-right"></i></button>
         </div>
       </div>
     </section>
 
-    <!-- Partner brands -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
@@ -1001,12 +965,12 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
           <p>We source directly from manufacturers whose products meet demanding industrial and offshore standards.</p>
         </div>
         <div class="brands">
-          <div class="brand-cell">KITO</div>
-          <div class="brand-cell">Grosby</div>
-          <div class="brand-cell">GP</div>
-          <div class="brand-cell">pewag</div>
-          <div class="brand-cell">GUNNEBO</div>
-          <div class="brand-cell">GreenPin</div>
+          <div class="brand-cell"><i class="fas fa-award"></i>KITO</div>
+          <div class="brand-cell"><i class="fas fa-award"></i>Grosby</div>
+          <div class="brand-cell"><i class="fas fa-award"></i>GP</div>
+          <div class="brand-cell"><i class="fas fa-award"></i>pewag</div>
+          <div class="brand-cell"><i class="fas fa-award"></i>GUNNEBO</div>
+          <div class="brand-cell"><i class="fas fa-award"></i>GreenPin</div>
         </div>
       </div>
     </section>
@@ -1026,7 +990,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
               Electrical, hydraulics, hand tools and lifting equipment — sourced for industrial procurement.
             </p>
           </div>
-          <div class="products-count"><span id="productCount">88</span> Products</div>
+          <div class="products-count"><i class="fas fa-boxes-stacked"></i> <span id="productCount">88</span> Products</div>
         </div>
         <div class="product-grid" id="productsGrid"></div>
       </div>
@@ -1046,25 +1010,25 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
         </div>
         <div class="eng-grid">
           <article class="eng-card">
-            <div class="num">01</div>
+            <div class="num"><i class="fas fa-hashtag"></i> 01</div>
             <i class="fas fa-fire"></i>
             <h3>CNC Plasma Cutting</h3>
             <p>High-precision, computer-controlled cutting of ferrous and non-ferrous plate — accurate profiles, tight tolerances, repeatable results.</p>
           </article>
           <article class="eng-card">
-            <div class="num">02</div>
+            <div class="num"><i class="fas fa-hashtag"></i> 02</div>
             <i class="fas fa-tools"></i>
             <h3>Welding &amp; Fabrication</h3>
             <p>Structural and sheet-metal fabrication across mild steel, stainless and aluminium, delivered to drawing or specification.</p>
           </article>
           <article class="eng-card">
-            <div class="num">03</div>
+            <div class="num"><i class="fas fa-hashtag"></i> 03</div>
             <i class="fas fa-cogs"></i>
             <h3>Reverse Engineering</h3>
             <p>Legacy or obsolete component recreation — measured, modelled and machined to restore critical equipment.</p>
           </article>
           <article class="eng-card">
-            <div class="num">04</div>
+            <div class="num"><i class="fas fa-hashtag"></i> 04</div>
             <i class="fas fa-boxes-stacked"></i>
             <h3>Material Handling</h3>
             <p>Custom trolleys, racks, pallets and handling aids designed around your workflow and load requirements.</p>
@@ -1091,49 +1055,34 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
         </div>
         <div class="contact-grid">
           <div class="contact-panel">
-            <h3>Office &amp; Contact Details</h3>
+            <h3><i class="fas fa-address-card"></i> Office &amp; Contact Details</h3>
             <div class="info-row">
               <i class="fas fa-map-marker-alt"></i>
-              <div>
-                <strong>Address</strong>
-                No. 11, Yesu Adiyan Street, Pallikaranai, Chennai – 600100
-              </div>
+              <div><strong>Address</strong>No. 11, Yesu Adiyan Street, Pallikaranai, Chennai – 600100</div>
             </div>
             <div class="info-row">
               <i class="fas fa-phone"></i>
-              <div>
-                <strong>Phone</strong>
-                <a href="tel:+919445331094">+91 94453 31094</a>
-              </div>
+              <div><strong>Phone</strong><a href="tel:+919445331094">+91 94453 31094</a></div>
             </div>
             <div class="info-row">
               <i class="fab fa-whatsapp"></i>
-              <div>
-                <strong>WhatsApp</strong>
-                <a href="https://wa.me/919445331094" target="_blank" rel="noopener">+91 94453 31094</a>
-              </div>
+              <div><strong>WhatsApp</strong><a href="https://wa.me/919445331094" target="_blank" rel="noopener">+91 94453 31094</a></div>
             </div>
             <div class="info-row">
               <i class="fas fa-envelope"></i>
-              <div>
-                <strong>Email</strong>
-                <a href="mailto:contacts@max-r.in">contacts@max-r.in</a>
-              </div>
+              <div><strong>Email</strong><a href="mailto:contacts@max-r.in">contacts@max-r.in</a></div>
             </div>
             <div class="info-row">
               <i class="fas fa-clock"></i>
-              <div>
-                <strong>Business Hours</strong>
-                Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: Closed
-              </div>
+              <div><strong>Business Hours</strong>Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: Closed</div>
             </div>
             <div class="contact-meta">
-              <span><strong>GSTIN:</strong> 33EFAPS0605J1ZO</span>
+              <span><i class="fas fa-id-card"></i> <strong>GSTIN:</strong>&nbsp;33EFAPS0605J1ZO</span>
             </div>
           </div>
 
           <div class="contact-panel">
-            <h3>Send an Enquiry</h3>
+            <h3><i class="fas fa-paper-plane"></i> Send an Enquiry</h3>
             <div class="contact-actions">
               <button class="btn btn-wa btn-block" id="contactWhatsappBtn">
                 <i class="fab fa-whatsapp"></i> WhatsApp Now
@@ -1142,10 +1091,11 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
                 <i class="fas fa-envelope"></i> Send Email
               </button>
               <button class="btn btn-primary btn-block" data-page="products">
-                <i class="fas fa-box"></i> Browse Products
+                <i class="fas fa-box-open"></i> Browse Products
               </button>
             </div>
             <p style="margin-top:1.5rem;font-size:0.85rem;color:var(--muted);line-height:1.7">
+              <i class="fas fa-circle-info" style="color:var(--blue);margin-right:0.4rem"></i>
               For faster quoting, include product names, quantities and your delivery pin code in your message.
             </p>
           </div>
@@ -1182,31 +1132,31 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; 
       </div>
 
       <div class="footer-col">
-        <h4>Navigation</h4>
-        <a href="#" data-page="home">Home</a>
-        <a href="#" data-page="products">Products</a>
-        <a href="#" data-page="engineering">Engineering</a>
-        <a href="#" data-page="contact">Contact</a>
+        <h4><i class="fas fa-compass"></i> Navigation</h4>
+        <a href="#" data-page="home"><i class="fas fa-house"></i> Home</a>
+        <a href="#" data-page="products"><i class="fas fa-box-open"></i> Products</a>
+        <a href="#" data-page="engineering"><i class="fas fa-industry"></i> Engineering</a>
+        <a href="#" data-page="contact"><i class="fas fa-envelope"></i> Contact</a>
       </div>
 
       <div class="footer-col">
-        <h4>Contact</h4>
-        <p>No. 11, Yesu Adiyan Street,<br>Pallikaranai, Chennai – 600100</p>
-        <p><strong>Phone:</strong> <a href="tel:+919445331094" style="display:inline;color:inherit">+91 94453 31094</a></p>
-        <p><strong>Email:</strong> <a href="mailto:contacts@max-r.in" style="display:inline;color:inherit">contacts@max-r.in</a></p>
+        <h4><i class="fas fa-address-book"></i> Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> No. 11, Yesu Adiyan Street,<br>Pallikaranai, Chennai – 600100</p>
+        <p><i class="fas fa-phone"></i> <strong>Phone:</strong>&nbsp;<a href="tel:+919445331094" style="display:inline;color:inherit;margin:0">+91 94453 31094</a></p>
+        <p><i class="fas fa-envelope"></i> <strong>Email:</strong>&nbsp;<a href="mailto:contacts@max-r.in" style="display:inline;color:inherit;margin:0">contacts@max-r.in</a></p>
       </div>
 
       <div class="footer-col">
-        <h4>Business Details</h4>
-        <p><strong>Hours:</strong> Mon – Sat, 9 AM – 7 PM</p>
-        <p><strong>Sunday:</strong> Closed</p>
-        <p><strong>GSTIN:</strong> 33EFAPS0605J1ZO</p>
+        <h4><i class="fas fa-circle-info"></i> Business Details</h4>
+        <p><i class="fas fa-clock"></i> <strong>Hours:</strong>&nbsp;Mon – Sat, 9 AM – 7 PM</p>
+        <p><i class="fas fa-calendar-xmark"></i> <strong>Sunday:</strong>&nbsp;Closed</p>
+        <p><i class="fas fa-id-card"></i> <strong>GSTIN:</strong>&nbsp;33EFAPS0605J1ZO</p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2025 MAX-R ENTERPRISES. All rights reserved.</span>
-      <span class="tag">WE SUPPLY. YOU SUCCEED.</span>
+      <span><i class="far fa-copyright"></i> 2025 MAX-R ENTERPRISES. All rights reserved.</span>
+      <span class="tag"><i class="fas fa-bolt"></i> WE SUPPLY. YOU SUCCEED.</span>
     </div>
   </div>
 </footer>
@@ -1310,7 +1260,6 @@ const CART_KEY = 'maxRCart';
 const WA_NUMBER = '919445331094';
 const CONTACT_EMAIL = 'contacts@max-r.in';
 
-/* Image fallback — inline data URI, no external dependency */
 const IMG_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">' +
   '<rect width="400" height="400" fill="#F1F5F9"/>' +
@@ -1318,14 +1267,7 @@ const IMG_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
   '</svg>'
 );
 
-/* ============================================================
-   STATE
-   ============================================================ */
 let cart = [];
-
-/* ============================================================
-   DOM REFS
-   ============================================================ */
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 
@@ -1364,17 +1306,10 @@ function loadCart() {
         typeof it.quantity === 'number' && it.quantity > 0
       );
     }
-  } catch (e) {
-    cart = [];
-  }
+  } catch (e) { cart = []; }
 }
-
 function saveCart() {
-  try {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  } catch (e) {
-    /* storage may be unavailable — cart remains in memory */
-  }
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
 }
 
 /* ============================================================
@@ -1384,43 +1319,28 @@ function addToCart(id) {
   const product = products.find(p => p.id === id);
   if (!product) return;
   const existing = cart.find(it => it.id === id);
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({ id: product.id, name: product.name, price: product.price, imgSrc: product.imgSrc, quantity: 1 });
-  }
-  saveCart();
-  renderCart();
-  syncProductButtons();
+  if (existing) existing.quantity += 1;
+  else cart.push({ id: product.id, name: product.name, price: product.price, imgSrc: product.imgSrc, quantity: 1 });
+  saveCart(); renderCart(); syncProductButtons();
 }
-
 function removeFromCart(id) {
   cart = cart.filter(it => it.id !== id);
-  saveCart();
-  renderCart();
-  syncProductButtons();
+  saveCart(); renderCart(); syncProductButtons();
 }
-
 function changeQty(id, delta) {
   const item = cart.find(it => it.id === id);
   if (!item) return;
   item.quantity += delta;
-  if (item.quantity <= 0) {
-    removeFromCart(id);
-    return;
-  }
-  saveCart();
-  renderCart();
-  syncProductButtons();
+  if (item.quantity <= 0) { removeFromCart(id); return; }
+  saveCart(); renderCart(); syncProductButtons();
 }
 
 /* ============================================================
    RENDER — CART
    ============================================================ */
 function renderCart() {
-  const totalQty = cart.reduce((sum, it) => sum + it.quantity, 0);
-  const totalPrice = cart.reduce((sum, it) => sum + it.price * it.quantity, 0);
-
+  const totalQty = cart.reduce((s, it) => s + it.quantity, 0);
+  const totalPrice = cart.reduce((s, it) => s + it.price * it.quantity, 0);
   els.cartCount.textContent = totalQty;
   els.cartTotal.textContent = totalPrice.toLocaleString('en-IN');
 
@@ -1441,7 +1361,7 @@ function renderCart() {
       </div>
       <div class="cart-line-body">
         <div class="cart-line-name">${escapeHtml(it.name)}</div>
-        <div class="cart-line-price">₹${it.price.toLocaleString('en-IN')} each</div>
+        <div class="cart-line-price"><i class="fas fa-indian-rupee-sign"></i>${it.price.toLocaleString('en-IN')} each</div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
           <div class="cart-qty">
             <button data-qty-minus="${it.id}" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
@@ -1456,15 +1376,9 @@ function renderCart() {
     </div>
   `).join('');
 
-  els.cartItems.querySelectorAll('[data-qty-minus]').forEach(btn => {
-    btn.addEventListener('click', () => changeQty(Number(btn.dataset.qtyMinus), -1));
-  });
-  els.cartItems.querySelectorAll('[data-qty-plus]').forEach(btn => {
-    btn.addEventListener('click', () => changeQty(Number(btn.dataset.qtyPlus), 1));
-  });
-  els.cartItems.querySelectorAll('[data-remove]').forEach(btn => {
-    btn.addEventListener('click', () => removeFromCart(Number(btn.dataset.remove)));
-  });
+  els.cartItems.querySelectorAll('[data-qty-minus]').forEach(b => b.addEventListener('click', () => changeQty(Number(b.dataset.qtyMinus), -1)));
+  els.cartItems.querySelectorAll('[data-qty-plus]').forEach(b => b.addEventListener('click', () => changeQty(Number(b.dataset.qtyPlus), 1)));
+  els.cartItems.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => removeFromCart(Number(b.dataset.remove))));
 }
 
 /* ============================================================
@@ -1472,7 +1386,6 @@ function renderCart() {
    ============================================================ */
 function renderProducts() {
   if (!els.productsGrid) return;
-
   els.productsGrid.innerHTML = products.map(p => `
     <article class="product-card">
       <div class="product-media">
@@ -1480,9 +1393,9 @@ function renderProducts() {
              onerror="this.onerror=null;this.src='${IMG_FALLBACK}';">
       </div>
       <div class="product-body">
-        <span class="product-sku">SKU ${String(p.id).padStart(3, '0')}</span>
+        <span class="product-sku"><i class="fas fa-tag"></i>SKU ${String(p.id).padStart(3, '0')}</span>
         <h3 class="product-name">${escapeHtml(p.name)}</h3>
-        <div class="product-price">₹${p.price.toLocaleString('en-IN')}</div>
+        <div class="product-price"><i class="fas fa-indian-rupee-sign"></i>${p.price.toLocaleString('en-IN')}</div>
         <button class="add-btn" data-add="${p.id}">
           <i class="fas fa-cart-plus"></i> Add to Cart
         </button>
@@ -1490,14 +1403,8 @@ function renderProducts() {
     </article>
   `).join('');
 
-  els.productsGrid.querySelectorAll('[data-add]').forEach(btn => {
-    btn.addEventListener('click', () => addToCart(Number(btn.dataset.add)));
-  });
-
-  if (els.productCount) {
-    els.productCount.textContent = products.length;
-  }
-
+  els.productsGrid.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => addToCart(Number(b.dataset.add))));
+  if (els.productCount) els.productCount.textContent = products.length;
   syncProductButtons();
 }
 
@@ -1517,7 +1424,7 @@ function syncProductButtons() {
 }
 
 /* ============================================================
-   CART SIDEBAR OPEN/CLOSE
+   CART SIDEBAR
    ============================================================ */
 function openCart() {
   els.cartSidebar.classList.add('open');
@@ -1536,90 +1443,50 @@ function closeCart() {
    PAGE NAVIGATION
    ============================================================ */
 const PAGES = ['home', 'products', 'engineering', 'contact'];
-
 function activatePage(pageId) {
   if (!PAGES.includes(pageId)) pageId = 'home';
-
   $$('.page').forEach(p => p.classList.remove('active'));
   const target = document.getElementById('page-' + pageId);
   if (target) target.classList.add('active');
-
   $$('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.page === pageId));
-
   if (pageId === 'products') renderProducts();
-
-  /* Close mobile nav if open */
   els.navPrimary.classList.remove('open');
   els.menuToggle.setAttribute('aria-expanded', 'false');
   els.menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
-
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ============================================================
-   ENQUIRY BUILDERS
+   ENQUIRY
    ============================================================ */
 function buildCartMessage() {
-  if (cart.length === 0) {
-    return "Hello Max-R Enterprises, I'm interested in your industrial products. Please share your catalogue and pricing.";
-  }
+  if (cart.length === 0) return "Hello Max-R Enterprises, I'm interested in your industrial products. Please share your catalogue and pricing.";
   const lines = cart.map(it => `- ${it.name} x ${it.quantity} = ₹${(it.price * it.quantity).toLocaleString('en-IN')}`);
   const total = cart.reduce((s, it) => s + it.price * it.quantity, 0).toLocaleString('en-IN');
-  return [
-    "Hello Max-R Enterprises, I'd like to enquire about:",
-    ...lines,
-    "",
-    `Total: ₹${total}`,
-    "",
-    "Please share quote and availability."
-  ].join("\n");
+  return ["Hello Max-R Enterprises, I'd like to enquire about:", ...lines, "", `Total: ₹${total}`, "", "Please share quote and availability."].join("\n");
 }
-
-function openWhatsapp(message) {
-  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-}
-
-function openEmail(message) {
-  const subject = 'Industrial Product Enquiry — Max-R Enterprises';
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-}
+function openWhatsapp(msg) { window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); }
+function openEmail(msg) { window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Industrial Product Enquiry — Max-R Enterprises')}&body=${encodeURIComponent(msg)}`; }
 
 /* ============================================================
    UTILS
    ============================================================ */
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-function escapeAttr(str) { return escapeHtml(str); }
+function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+function escapeAttr(s) { return escapeHtml(s); }
 
 /* ============================================================
-   EVENT WIRING
+   EVENTS
    ============================================================ */
 function wireEvents() {
-  /* Page navigation — any element with data-page */
   document.body.addEventListener('click', (e) => {
     const navEl = e.target.closest('[data-page]');
-    if (navEl) {
-      e.preventDefault();
-      activatePage(navEl.dataset.page);
-    }
+    if (navEl) { e.preventDefault(); activatePage(navEl.dataset.page); }
   });
-
-  /* Mobile menu */
   els.menuToggle.addEventListener('click', () => {
     const isOpen = els.navPrimary.classList.toggle('open');
     els.menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    els.menuToggle.innerHTML = isOpen
-      ? '<i class="fas fa-times"></i>'
-      : '<i class="fas fa-bars"></i>';
+    els.menuToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
   });
-
-  /* Cart open/close */
   els.cartOpenBtn.addEventListener('click', openCart);
   els.cartCloseBtn.addEventListener('click', closeCart);
   els.cartOverlay.addEventListener('click', closeCart);
@@ -1631,27 +1498,12 @@ function wireEvents() {
       els.menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
     }
   });
-
-  /* Cart enquiry */
   els.cartWhatsappBtn.addEventListener('click', () => openWhatsapp(buildCartMessage()));
   els.cartEmailBtn.addEventListener('click', () => openEmail(buildCartMessage()));
-
-  /* Contact enquiry */
-  els.contactWhatsappBtn.addEventListener('click', () => {
-    openWhatsapp('Hello Max-R Enterprises, I need assistance regarding your products and services. Please get in touch.');
-  });
-  els.contactEmailBtn.addEventListener('click', () => {
-    openEmail("Hello Max-R Enterprises,\n\nI would like to know more about your products and services.\n\nPlease get in touch.");
-  });
-
-  /* Header scroll shadow */
+  els.contactWhatsappBtn.addEventListener('click', () => openWhatsapp('Hello Max-R Enterprises, I need assistance regarding your products and services. Please get in touch.'));
+  els.contactEmailBtn.addEventListener('click', () => openEmail("Hello Max-R Enterprises,\n\nI would like to know more about your products and services.\n\nPlease get in touch."));
   let lastScroll = -1;
-  const onScroll = () => {
-    const y = window.scrollY;
-    if (y === lastScroll) return;
-    lastScroll = y;
-    els.header.classList.toggle('scrolled', y > 8);
-  };
+  const onScroll = () => { const y = window.scrollY; if (y === lastScroll) return; lastScroll = y; els.header.classList.toggle('scrolled', y > 8); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
@@ -1659,18 +1511,9 @@ function wireEvents() {
 /* ============================================================
    INIT
    ============================================================ */
-function init() {
-  loadCart();
-  renderCart();
-  renderProducts();
-  wireEvents();
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+function init() { loadCart(); renderCart(); renderProducts(); wireEvents(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
 </script>
 </body>
 </html>
